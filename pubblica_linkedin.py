@@ -94,6 +94,8 @@ def main():
         files = p["Immagine Scelta"]["files"]
         if not corpo or not files:
             print("SALTATO (manca testo o immagine):", titolo); continue
+        if re.search(r"\(\s*max\b", corpo, re.IGNORECASE):  # nota di Max rimasta nel testo: non si pubblica
+            print("SALTATO (nel testo c'è una nota di Max tra parentesi, da applicare e togliere):", titolo); continue
         if DRY:
             print("DRY_RUN, pubblicherei:", titolo, "|", quando.isoformat(), "|", len(corpo), "caratteri"); continue
         f = files[0]
