@@ -89,7 +89,7 @@ def main():
     tok = None if DRY else token_linkedin()
     for quando, r in dovuti:
         p = r["properties"]
-        titolo = testo(p["Titolo contenuto"])
+        titolo = f"post del {quando:%d/%m %H:%M} (riga {r['id'][:8]})"  # mai il titolo vero nei log: il repository è pubblico
         corpo = testo(p["Testo Post"]).strip()
         files = p["Immagine Scelta"]["files"]
         if not corpo or not files:
